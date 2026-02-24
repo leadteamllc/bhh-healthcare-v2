@@ -1,0 +1,371 @@
+===========================================
+BRAND CUSTOMIZATION SETUP GUIDE
+===========================================
+
+This template allows you to recreate this app for different brands across
+multiple industries: Healthcare, Tech Startups, and Online Marketing.
+
+⚠️ IMPORTANT: See INDUSTRY-CUSTOMIZATION-GUIDE.txt for industry-specific
+customization instructions, color palettes, and content guidelines.
+
+===========================================
+1. CHOOSE YOUR INDUSTRY
+===========================================
+
+This template supports:
+
+✓ HEALTHCARE
+  - Home care services
+  - Medical practices
+  - Wellness centers
+  - Senior care facilities
+
+✓ TECH STARTUPS
+  - Software development companies
+  - SaaS products
+  - IT consulting firms
+  - Technology agencies
+
+✓ ONLINE MARKETING
+  - Digital marketing agencies
+  - SEO companies
+  - Social media agencies
+  - Content marketing firms
+
+Refer to brand-config.json for industry-specific examples.
+
+===========================================
+2. BRAND CONFIGURATION
+===========================================
+
+Edit: template/brand-config.json
+
+STEP 1: Copy the appropriate industry example:
+- HEALTHCARE_EXAMPLE
+- TECH_STARTUP_EXAMPLE
+- ONLINE_MARKETING_EXAMPLE
+
+STEP 2: Update the following sections:
+
+a) Brand Information:
+   - name: Full business name
+   - shortName: Abbreviated name for PWA
+   - tagline: Main headline/tagline
+   - description: Brief business description
+   - industry: "healthcare", "technology", or "marketing"
+   - foundedYear: Year established
+
+b) Contact Information:
+   - phone: Display format (e.g., +1 (770)-891-3267)
+   - phoneRaw: Raw format for tel: links (e.g., +17708913267)
+   - email: Business email address
+   - address: Full business address
+   - social: Social media links (optional)
+
+c) Theme Colors:
+   - primary: Main brand color (buttons, links)
+   - secondary: Secondary color (text, headers)
+   - accent: Accent color (highlights, CTAs)
+   - text: Main text color
+   - textLight: Light text color
+   - background: Page background color
+
+   See INDUSTRY-CUSTOMIZATION-GUIDE.txt for recommended color palettes.
+
+d) Services:
+   - Update service titles and descriptions
+   - Modify icon references if needed
+   - Add/remove services as needed (6-8 recommended)
+
+e) Testimonials:
+   - Replace with actual client reviews
+   - Update overall rating and review count
+   - Use real names or initials
+
+f) Features:
+   - Customize feature highlights
+   - Update descriptions to match brand values
+   - Focus on unique selling points
+
+g) Stats (for marketing agencies):
+   - Add measurable results
+   - Include client counts, ROI, etc.
+
+===========================================
+3. ASSET REPLACEMENT
+===========================================
+
+Replace the following files with brand-specific assets:
+
+Required Assets:
+
+a) Logo:
+   Location: assets/images/
+   Recommended: PNG with transparent background
+   Sizes: 200x200px minimum, 400x400px recommended
+   Update path in brand-config.json
+
+   Industry-specific tips:
+   - Healthcare: Professional, trustworthy design
+   - Tech: Modern, innovative design
+   - Marketing: Bold, creative design
+
+b) Hero Background:
+   Location: assets/images/
+   Recommended: High-quality JPG/PNG
+   Dimensions: 1920x1080px minimum, 2560x1440px recommended
+   Update path in brand-config.json
+
+   Industry-specific imagery:
+   - Healthcare: Caregivers, patients, facilities
+   - Tech: Team collaboration, technology, workspace
+   - Marketing: Creative work, analytics, success
+
+c) Favicon:
+   Location: public/
+   Format: .ico file
+   Sizes: 16x16, 32x32, 64x64px
+
+d) Additional Images (optional):
+   - Service images
+   - Team photos
+   - Certification badges
+   - Client logos
+   - Portfolio screenshots (tech)
+   - Campaign examples (marketing)
+
+See ASSET-REQUIREMENTS.txt for detailed specifications.
+
+===========================================
+4. FILE UPDATES
+===========================================
+
+After updating brand-config.json, manually update these files:
+
+a) src/index.html:
+   - Replace brand name throughout
+   - Update logo src paths
+   - Update hero background image
+   - Update contact information
+   - Update testimonials section
+   - Update services section
+   - Update footer copyright year
+   - Modify CTAs for your industry
+
+b) src/splash.html:
+   - Update brand name
+   - Update logo src path
+   - Update loading text
+
+c) public/manifest.json:
+   - Update short_name
+   - Update name
+   - Update description
+   - Update theme_color (from brand-config.json)
+   - Update background_color
+   - Update categories (industry-specific)
+
+d) package.json:
+   - Update name field
+   - Update description
+   - Update repository URL
+   - Update author
+
+e) tailwind.config.js:
+   - Update color values in theme.extend.colors
+   - Match colors from brand-config.json
+
+f) README.md:
+   - Update project title
+   - Update description
+   - Update repository URL
+
+===========================================
+5. INDUSTRY-SPECIFIC CUSTOMIZATIONS
+===========================================
+
+HEALTHCARE:
+- Add HIPAA compliance statement
+- Include certification badges
+- Add insurance information section
+- Update privacy policy
+
+TECH STARTUP:
+- Add technology stack section
+- Include portfolio/case studies
+- Add GitHub/social links
+- Create blog section (optional)
+
+ONLINE MARKETING:
+- Add results/stats dashboard
+- Include case studies with metrics
+- Add pricing/packages section
+- Create free audit CTA
+
+See INDUSTRY-CUSTOMIZATION-GUIDE.txt for detailed instructions.
+
+===========================================
+6. DEPLOYMENT CONFIGURATION
+===========================================
+
+For Netlify Deployment:
+
+a) Build Settings:
+   - Build command: npm run build:css
+   - Publish directory: ./
+   - Node version: 14 or higher
+
+b) Environment Variables:
+   - None required for basic setup
+   - Add analytics IDs if using tracking
+
+c) Custom Domain:
+   - Configure in Netlify dashboard after deployment
+
+For Render Deployment (Monorepo):
+   See DEPLOYMENT-GUIDE.txt for detailed instructions.
+
+===========================================
+7. DEVELOPMENT WORKFLOW
+===========================================
+
+Local Development:
+
+1. Install dependencies:
+   npm install
+
+2. Start development server:
+   npm run dev
+
+3. Build for production:
+   npm run build:css
+
+4. Test PWA features:
+   - Use HTTPS or localhost
+   - Test service worker registration
+   - Test install prompt
+
+===========================================
+8. CUSTOMIZATION CHECKLIST
+===========================================
+
+[ ] Chose industry template from brand-config.json
+[ ] Updated brand-config.json with all brand details
+[ ] Replaced logo files
+[ ] Replaced hero background image
+[ ] Replaced favicon
+[ ] Updated src/index.html with brand information
+[ ] Updated src/splash.html
+[ ] Updated public/manifest.json
+[ ] Updated package.json
+[ ] Updated tailwind.config.js colors
+[ ] Updated README.md
+[ ] Applied industry-specific customizations
+[ ] Tested all contact links (phone, email)
+[ ] Verified all images load correctly
+[ ] Tested responsive design on mobile/tablet
+[ ] Tested PWA installation
+[ ] Ran npm run build:css successfully
+[ ] Verified color scheme matches brand
+[ ] Updated testimonials with real reviews
+[ ] Updated services to match offerings
+[ ] Added industry-specific sections
+[ ] Updated CTAs for your industry
+
+===========================================
+9. OPTIONAL ENHANCEMENTS
+===========================================
+
+a) Add Google Analytics:
+   - Add tracking code to src/index.html
+   - Update privacy policy
+
+b) Add Contact Form Backend:
+   - Integrate with email service (FormSpree, Netlify Forms)
+   - Add form validation
+
+c) Add Booking/Scheduling:
+   - Integrate Calendly or similar
+   - Add appointment booking flow
+
+d) Add Blog Section:
+   - Create blog template
+   - Add blog listing page
+   - Set up CMS (optional)
+
+e) Add Live Chat:
+   - Integrate Intercom, Drift, or Tawk.to
+   - Configure chat widget
+
+f) Add CRM Integration:
+   - Connect to HubSpot, Salesforce, etc.
+   - Set up lead capture automation
+
+===========================================
+10. TESTING CHECKLIST
+===========================================
+
+[ ] All navigation links work correctly
+[ ] Phone number clickable and correct
+[ ] Email link opens mail client
+[ ] All images load without errors
+[ ] Responsive design works on all devices
+[ ] PWA installs correctly
+[ ] Service worker caches assets
+[ ] Animations work smoothly
+[ ] Color scheme is consistent
+[ ] Typography is readable
+[ ] Forms validate properly (if added)
+[ ] Cross-browser compatibility (Chrome, Firefox, Safari, Edge)
+[ ] Industry-specific features work
+[ ] CTAs are prominent and functional
+[ ] Social media links work (if added)
+
+===========================================
+11. SUPPORT & RESOURCES
+===========================================
+
+Tailwind CSS Documentation:
+https://tailwindcss.com/docs
+
+GSAP Animation Documentation:
+https://greensock.com/docs/
+
+PWA Best Practices:
+https://web.dev/progressive-web-apps/
+
+Netlify Deployment Guide:
+https://docs.netlify.com/
+
+Industry-Specific Resources:
+- Healthcare: HIPAA compliance guidelines
+- Tech: GitHub Pages, API documentation tools
+- Marketing: Google Analytics, conversion tracking
+
+===========================================
+12. TROUBLESHOOTING
+===========================================
+
+Common Issues:
+
+Q: CSS not updating?
+A: Run npm run build:css to regenerate main.css
+
+Q: Images not loading?
+A: Check file paths are relative to HTML file location
+
+Q: PWA not installing?
+A: Ensure you're using HTTPS or localhost
+
+Q: Colors not matching brand?
+A: Update both brand-config.json AND tailwind.config.js
+
+Q: Wrong industry template?
+A: Copy the correct example from brand-config.json and start over
+
+Q: Need different services?
+A: Edit the services array in brand-config.json and update HTML
+
+===========================================
+END OF SETUP GUIDE
+===========================================

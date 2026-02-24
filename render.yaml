@@ -1,0 +1,10 @@
+services:
+  - type: web
+    name: bhh-demo
+    runtime: node
+    buildCommand: npm install && npm run build
+    startCommand: npm start
+    publishDirectory: dist
+    envVars:
+      - key: NODE_ENV
+        value: production

@@ -1,0 +1,176 @@
+{
+    "_README": "This is a multi-industry template. Copy and customize the relevant industry section below.",
+    
+    "HEALTHCARE_EXAMPLE": {
+        "brand": {
+            "name": "Blessed Hope Healthcare",
+            "shortName": "BHH Healthcare",
+            "tagline": "Exceptional Non-Medical Home Care",
+            "description": "Exceptional non-medical home care services with compassion and professionalism",
+            "industry": "healthcare",
+            "foundedYear": "2020"
+        },
+        "contact": {
+            "phone": "+1 (770)-891-3267",
+            "phoneRaw": "+17708913267",
+            "email": "Bhh@Blessedhopehealthcare.com",
+            "address": {
+                "street": "123 Healthcare Drive",
+                "city": "Atlanta",
+                "state": "GA",
+                "zip": "30301"
+            }
+        },
+        "theme": {
+            "colors": {
+                "primary": "#4A90E2",
+                "secondary": "#2C3E50",
+                "accent": "#FFD700",
+                "text": "#2C3E50",
+                "textLight": "#5A6C7D",
+                "background": "#FAFAFA"
+            }
+        },
+        "services": [
+            {"title": "Personal Care", "description": "Assistance with daily living activities", "icon": "user"},
+            {"title": "Companion Care", "description": "Social interaction and emotional support", "icon": "heart"},
+            {"title": "Meal Preparation", "description": "Nutritious meal planning and preparation", "icon": "utensils"}
+        ]
+    },
+
+    "TECH_STARTUP_EXAMPLE": {
+        "brand": {
+            "name": "NexGen Solutions",
+            "shortName": "NexGen",
+            "tagline": "Innovating Tomorrow's Technology Today",
+            "description": "Cutting-edge software solutions for modern businesses",
+            "industry": "technology",
+            "foundedYear": "2023"
+        },
+        "contact": {
+            "phone": "+1 (555) 123-4567",
+            "phoneRaw": "+15551234567",
+            "email": "hello@nexgensolutions.com",
+            "address": {
+                "street": "456 Innovation Boulevard",
+                "city": "San Francisco",
+                "state": "CA",
+                "zip": "94102"
+            },
+            "social": {
+                "linkedin": "https://linkedin.com/company/nexgen",
+                "twitter": "https://twitter.com/nexgen",
+                "github": "https://github.com/nexgen"
+            }
+        },
+        "theme": {
+            "colors": {
+                "primary": "#6366F1",
+                "secondary": "#0F172A",
+                "accent": "#F59E0B",
+                "text": "#1E293B",
+                "textLight": "#64748B",
+                "background": "#F8FAFC"
+            }
+        },
+        "services": [
+            {"title": "Custom Software Development", "description": "Tailored solutions for your unique business needs", "icon": "code"},
+            {"title": "Cloud Infrastructure", "description": "Scalable and secure cloud architecture", "icon": "cloud"},
+            {"title": "AI & Machine Learning", "description": "Intelligent automation and data insights", "icon": "brain"},
+            {"title": "Mobile App Development", "description": "Native and cross-platform mobile solutions", "icon": "mobile"},
+            {"title": "DevOps & CI/CD", "description": "Streamlined deployment and operations", "icon": "refresh"},
+            {"title": "Technical Consulting", "description": "Expert guidance for your tech strategy", "icon": "lightbulb"}
+        ],
+        "features": [
+            {"title": "Agile Development", "description": "Fast iterations with continuous feedback and improvement"},
+            {"title": "24/7 Support", "description": "Round-the-clock technical support for critical systems"},
+            {"title": "Scalable Solutions", "description": "Architecture that grows with your business needs"}
+        ],
+        "testimonials": {
+            "overallRating": 4.9,
+            "totalReviews": 127,
+            "reviews": [
+                {"name": "Sarah Chen", "initials": "SC", "rating": 5, "text": "NexGen transformed our legacy systems into a modern, scalable platform. Their team's expertise is unmatched."},
+                {"name": "Michael Rodriguez", "initials": "MR", "rating": 5, "text": "Outstanding technical knowledge and project management. They delivered ahead of schedule and under budget."},
+                {"name": "Emily Thompson", "initials": "ET", "rating": 5, "text": "The AI solution they built has increased our efficiency by 300%. Absolutely game-changing for our business."}
+            ]
+        }
+    },
+
+    "ONLINE_MARKETING_EXAMPLE": {
+        "brand": {
+            "name": "Digital Growth Agency",
+            "shortName": "DGA",
+            "tagline": "Amplify Your Brand, Accelerate Your Growth",
+            "description": "Full-service digital marketing agency driving measurable results",
+            "industry": "marketing",
+            "foundedYear": "2021"
+        },
+        "contact": {
+            "phone": "+1 (888) 555-9876",
+            "phoneRaw": "+18885559876",
+            "email": "grow@digitalgrowthagency.com",
+            "address": {
+                "street": "789 Marketing Plaza",
+                "city": "New York",
+                "state": "NY",
+                "zip": "10001"
+            },
+            "social": {
+                "facebook": "https://facebook.com/digitalgrowthagency",
+                "instagram": "https://instagram.com/digitalgrowthagency",
+                "linkedin": "https://linkedin.com/company/digitalgrowthagency",
+                "twitter": "https://twitter.com/dga_marketing"
+            }
+        },
+        "theme": {
+            "colors": {
+                "primary": "#EC4899",
+                "secondary": "#1F2937",
+                "accent": "#10B981",
+                "text": "#111827",
+                "textLight": "#6B7280",
+                "background": "#FFFFFF"
+            }
+        },
+        "services": [
+            {"title": "SEO Optimization", "description": "Rank higher and drive organic traffic to your site", "icon": "search"},
+            {"title": "Social Media Marketing", "description": "Engage your audience across all platforms", "icon": "share"},
+            {"title": "Content Marketing", "description": "Compelling content that converts visitors to customers", "icon": "edit"},
+            {"title": "PPC Advertising", "description": "Targeted ads with maximum ROI", "icon": "target"},
+            {"title": "Email Marketing", "description": "Personalized campaigns that drive engagement", "icon": "mail"},
+            {"title": "Analytics & Reporting", "description": "Data-driven insights for continuous improvement", "icon": "chart"}
+        ],
+        "features": [
+            {"title": "Proven Results", "description": "Average 250% ROI for our clients within 6 months"},
+            {"title": "Transparent Reporting", "description": "Real-time dashboards and monthly performance reviews"},
+            {"title": "Dedicated Account Manager", "description": "Your personal marketing strategist committed to your success"}
+        ],
+        "testimonials": {
+            "overallRating": 4.8,
+            "totalReviews": 342,
+            "reviews": [
+                {"name": "David Park", "initials": "DP", "rating": 5, "text": "Our website traffic increased 400% in just 3 months. DGA's SEO strategy is phenomenal!"},
+                {"name": "Jessica Martinez", "initials": "JM", "rating": 5, "text": "The social media campaigns they created generated more leads than we've ever seen. Highly recommend!"},
+                {"name": "Robert Johnson", "initials": "RJ", "rating": 5, "text": "Professional, responsive, and results-driven. They've become an essential part of our growth strategy."}
+            ]
+        },
+        "stats": [
+            {"value": "500+", "label": "Clients Served"},
+            {"value": "250%", "label": "Average ROI"},
+            {"value": "10M+", "label": "Leads Generated"},
+            {"value": "98%", "label": "Client Retention"}
+        ]
+    },
+
+    "_CONFIGURATION_GUIDE": {
+        "instructions": "Copy one of the examples above and customize all fields for your brand",
+        "required_fields": ["brand", "contact", "theme", "services"],
+        "optional_fields": ["features", "testimonials", "stats", "social"],
+        "color_tips": {
+            "healthcare": "Use calming blues, greens, and warm neutrals",
+            "technology": "Use modern purples, blues, and vibrant accents",
+            "marketing": "Use bold pinks, oranges, and energetic colors"
+        }
+    }
+}

@@ -1,0 +1,444 @@
+===========================================
+DEPLOYMENT GUIDE
+===========================================
+
+This guide covers deployment options for the healthcare app,
+including Netlify (recommended), Render, and other platforms.
+
+===========================================
+1. NETLIFY DEPLOYMENT (RECOMMENDED)
+===========================================
+
+Netlify is the recommended platform for this HTML/CSS/JS application.
+
+1.1 AUTOMATIC DEPLOYMENT (via Rocket.new)
+------------------------------------------
+
+If using Rocket.new:
+
+1. Click "Launch" button in Rocket interface
+2. App automatically deploys to Netlify
+3. Receive Netlify URL (e.g., yourapp.netlify.app)
+4. Configure custom domain in Netlify dashboard (optional)
+
+1.2 MANUAL DEPLOYMENT (via Git)
+--------------------------------
+
+Prerequisites:
+- GitHub/GitLab/Bitbucket account
+- Git repository with your code
+- Netlify account (free)
+
+Steps:
+
+1. Push code to Git repository:
+   git init
+   git add .
+   git commit -m "Initial commit"
+   git remote add origin [your-repo-url]
+   git push -u origin main
+
+2. Connect to Netlify:
+   - Log in to netlify.com
+   - Click "Add new site" > "Import an existing project"
+   - Connect your Git provider
+   - Select your repository
+
+3. Configure build settings:
+   - Build command: npm run build:css
+   - Publish directory: ./
+   - Node version: 14 or higher
+
+4. Deploy:
+   - Click "Deploy site"
+   - Wait for build to complete
+   - Site will be live at [random-name].netlify.app
+
+5. Custom domain (optional):
+   - Go to Site settings > Domain management
+   - Click "Add custom domain"
+   - Follow DNS configuration instructions
+
+1.3 MANUAL DEPLOYMENT (Drag & Drop)
+------------------------------------
+
+For quick deployment without Git:
+
+1. Build the project locally:
+   npm install
+   npm run build:css
+
+2. Create deployment folder with these files:
+   - index.html
+   - splash.html
+   - css/main.css
+   - assets/ (entire folder)
+   - public/ (entire folder)
+   - src/ (entire folder)
+
+3. Drag and drop folder to Netlify:
+   - Log in to netlify.com
+   - Go to "Sites"
+   - Drag your folder to the upload area
+   - Site deploys immediately
+
+1.4 NETLIFY CONFIGURATION FILE
+-------------------------------
+
+Create netlify.toml in project root:
+
+[build]
+  command = "npm run build:css"
+  publish = "."
+
+[build.environment]
+  NODE_VERSION = "14"
+
+[[redirects]]
+  from = "/*"
+  to = "/index.html"
+  status = 200
+
+[[headers]]
+  for = "/*"
+  [headers.values]
+    X-Frame-Options = "DENY"
+    X-XSS-Protection = "1; mode=block"
+    X-Content-Type-Options = "nosniff"
+    Referrer-Policy = "strict-origin-when-cross-origin"
+
+[[headers]]
+  for = "/assets/*"
+  [headers.values]
+    Cache-Control = "public, max-age=31536000, immutable"
+
+===========================================
+2. RENDER DEPLOYMENT (ALTERNATIVE)
+===========================================
+
+Render can host static sites but requires specific configuration.
+
+2.1 STATIC SITE DEPLOYMENT
+---------------------------
+
+Prerequisites:
+- GitHub/GitLab account
+- Git repository with your code
+- Render account (free)
+
+Steps:
+
+1. Push code to Git repository (see Netlify section)
+
+2. Create render.yaml in project root:
+
+services:
+  - type: web
+    name: bhh-healthcare-frontend
+    env: static
+    buildCommand: npm install && npm run build:css
+    staticPublishPath: ./
+    routes:
+      - type: rewrite
+        source: /*
+        destination: /index.html
+
+3. Connect to Render:
+   - Log in to render.com
+   - Click "New" > "Static Site"
+   - Connect your Git repository
+   - Select your repository
+
+4. Configure:
+   - Build Command: npm install && npm run build:css
+   - Publish Directory: ./
+   - Auto-Deploy: Yes
+
+5. Deploy:
+   - Click "Create Static Site"
+   - Wait for build to complete
+   - Site will be live at [your-site].onrender.com
+
+2.2 RENDER MONOREPO SETUP
+--------------------------
+
+For monorepo with frontend and backend:
+
+Project Structure:
+
+monorepo/
+├── frontend/              # This healthcare app
+│   ├── src/
+│   ├── css/
+│   ├── public/
+│   └── package.json
+└── backend/               # Your backend service
+    ├── src/
+    └── package.json
+
+render.yaml for monorepo:
+
+services:
+  # Frontend Static Site
+  - type: web
+    name: bhh-healthcare-frontend
+    env: static
+    buildCommand: cd frontend && npm install && npm run build:css
+    staticPublishPath: ./frontend
+    routes:
+      - type: rewrite
+        source: /*
+        destination: /index.html
+
+  # Backend Service
+  - type: web
+    name: bhh-healthcare-backend
+    env: node
+    buildCommand: cd backend && npm install
+    startCommand: cd backend && npm start
+    envVars:
+      - key: NODE_ENV
+        value: production
+
+===========================================
+3. OTHER DEPLOYMENT OPTIONS
+===========================================
+
+3.1 VERCEL
+----------
+
+Similar to Netlify:
+
+1. Install Vercel CLI:
+   npm install -g vercel
+
+2. Deploy:
+   vercel
+
+3. Follow prompts
+
+vercel.json configuration:
+
+{
+  "buildCommand": "npm run build:css",
+  "outputDirectory": ".",
+  "routes": [
+    { "src": "/(.*)", "dest": "/index.html" }
+  ]
+}
+
+3.2 GITHUB PAGES
+----------------
+
+1. Build project:
+   npm run build:css
+
+2. Create gh-pages branch:
+   git checkout -b gh-pages
+   git add .
+   git commit -m "Deploy to GitHub Pages"
+   git push origin gh-pages
+
+3. Enable in repository settings:
+   - Go to Settings > Pages
+   - Source: gh-pages branch
+   - Save
+
+3.3 AWS S3 + CLOUDFRONT
+-----------------------
+
+For enterprise deployment:
+
+1. Create S3 bucket
+2. Enable static website hosting
+3. Upload built files
+4. Configure CloudFront distribution
+5. Set up custom domain
+
+3.4 FIREBASE HOSTING
+--------------------
+
+1. Install Firebase CLI:
+   npm install -g firebase-tools
+
+2. Initialize:
+   firebase init hosting
+
+3. Configure firebase.json:
+
+{
+  "hosting": {
+    "public": ".",
+    "ignore": [
+      "firebase.json",
+      "**/.*",
+      "**/node_modules/**"
+    ],
+    "rewrites": [
+      {
+        "source": "**",
+        "destination": "/index.html"
+      }
+    ]
+  }
+}
+
+4. Deploy:
+   npm run build:css
+   firebase deploy
+
+===========================================
+4. PRE-DEPLOYMENT CHECKLIST
+===========================================
+
+[ ] Updated all brand information in HTML files
+[ ] Replaced all brand assets (logo, images, favicon)
+[ ] Updated manifest.json with brand details
+[ ] Updated package.json metadata
+[ ] Ran npm run build:css successfully
+[ ] Tested locally (open index.html in browser)
+[ ] Verified all links work (navigation, phone, email)
+[ ] Tested responsive design on mobile
+[ ] Optimized all images for web
+[ ] Checked browser console for errors
+[ ] Tested PWA installation (if using HTTPS)
+[ ] Verified service worker registration
+[ ] Updated README.md with deployment URL
+[ ] Committed all changes to Git
+[ ] Tagged release version (optional)
+
+===========================================
+5. POST-DEPLOYMENT CHECKLIST
+===========================================
+
+[ ] Site loads correctly at deployment URL
+[ ] All images display properly
+[ ] Navigation links work
+[ ] Phone number clickable on mobile
+[ ] Email link opens mail client
+[ ] Responsive design works on all devices
+[ ] PWA installs correctly (if HTTPS)
+[ ] Service worker caches assets
+[ ] Page load speed acceptable (<3 seconds)
+[ ] No console errors in browser
+[ ] SSL certificate active (HTTPS)
+[ ] Custom domain configured (if applicable)
+[ ] DNS propagated (if custom domain)
+[ ] Analytics tracking works (if configured)
+[ ] Contact form submits (if configured)
+[ ] Cross-browser testing (Chrome, Firefox, Safari, Edge)
+
+===========================================
+6. CONTINUOUS DEPLOYMENT
+===========================================
+
+Automatic deployment on Git push:
+
+Netlify/Vercel/Render:
+- Automatically deploy on push to main branch
+- Preview deployments for pull requests
+- Rollback to previous deployments if needed
+
+GitHub Actions (for other platforms):
+
+Create .github/workflows/deploy.yml:
+
+name: Deploy
+
+on:
+  push:
+    branches: [ main ]
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v2
+      - uses: actions/setup-node@v2
+        with:
+          node-version: '14'
+      - run: npm install
+      - run: npm run build:css
+      - name: Deploy to hosting
+        run: |
+          # Add deployment commands here
+
+===========================================
+7. TROUBLESHOOTING
+===========================================
+
+Common Deployment Issues:
+
+Q: Build fails with "command not found: npm"
+A: Ensure Node.js version is specified (14+)
+
+Q: CSS not loading after deployment
+A: Check file paths are relative, rebuild CSS
+
+Q: Images not displaying
+A: Verify image paths, check case sensitivity
+
+Q: PWA not installing
+A: Ensure HTTPS is enabled, check manifest.json
+
+Q: 404 errors on page refresh
+A: Configure redirects to /index.html
+
+Q: Slow page load
+A: Optimize images, enable CDN, check caching
+
+Q: Custom domain not working
+A: Check DNS settings, wait for propagation (24-48h)
+
+===========================================
+8. PERFORMANCE OPTIMIZATION
+===========================================
+
+Post-Deployment Optimizations:
+
+1. Enable CDN (Content Delivery Network)
+2. Configure caching headers
+3. Compress images (WebP format)
+4. Minify CSS/JS (if not already)
+5. Enable Gzip/Brotli compression
+6. Lazy load images
+7. Preload critical assets
+8. Use HTTP/2
+9. Implement service worker caching
+10. Monitor with Lighthouse/PageSpeed Insights
+
+===========================================
+9. MONITORING & ANALYTICS
+===========================================
+
+Recommended Tools:
+
+- Google Analytics: User tracking
+- Google Search Console: SEO monitoring
+- Hotjar: User behavior analysis
+- Sentry: Error tracking
+- Uptime Robot: Uptime monitoring
+- Lighthouse: Performance audits
+
+===========================================
+10. BACKUP & ROLLBACK
+===========================================
+
+Best Practices:
+
+1. Tag releases in Git:
+   git tag -a v1.0.0 -m "Release version 1.0.0"
+   git push origin v1.0.0
+
+2. Keep deployment history (Netlify/Vercel do this automatically)
+
+3. Document changes in CHANGELOG.md
+
+4. Test rollback procedure:
+   - Netlify: Click "Publish deploy" on previous deployment
+   - Vercel: Select previous deployment and promote
+   - Render: Redeploy previous commit
+
+===========================================
+END OF DEPLOYMENT GUIDE
+===========================================

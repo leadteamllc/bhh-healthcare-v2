@@ -1,0 +1,40 @@
+{
+  "name": "bhh-demo-2.0",
+  "version": "1.0.0",
+  "description": "Blessed Hope Healthcare - Demo 2.0 Deployment",
+  "main": "index.html",
+  "dependencies": {
+    "@dhiwise/component-tagger": "^1.0.14",
+    "@tailwindcss/aspect-ratio": "^0.4.2",
+    "@tailwindcss/container-queries": "^0.1.1",
+    "@tailwindcss/forms": "^0.5.7",
+    "@tailwindcss/line-clamp": "^0.1.0",
+    "@tailwindcss/typography": "^0.5.16",
+    "serve": "^14.2.5",
+    "tailwindcss": "^3.4.17",
+    "tailwindcss-animate": "^1.0.7",
+    "tailwindcss-elevation": "^2.0.0",
+    "tailwindcss-fluid-type": "^2.0.7"
+  },
+  "scripts": {
+    "build:css": "npx @dhiwise/component-tagger && npx tailwindcss -i ./css/tailwind.css -o ./css/main.css",
+    "watch:css": "npx @dhiwise/component-tagger && npx tailwindcss -i ./css/tailwind.css -o ./css/main.css --watch",
+    "dev": "npm run watch:css",
+    "build": "npm run build:css && npm run copy:dist",
+    "copy:dist": "mkdir -p dist && cp -r *.html css/ assets/ public/ dist/ 2>/dev/null || true",
+    "start": "npx serve dist"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/leadteamllc/bhh-demo-2.0.git"
+  },
+  "keywords": [
+    "healthcare",
+    "demo",
+    "tailwindcss",
+    "html"
+  ],
+  "author": "",
+  "license": "MIT",
+  "devDependencies": {}
+}

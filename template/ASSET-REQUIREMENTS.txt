@@ -1,0 +1,374 @@
+===========================================
+ASSET REQUIREMENTS SPECIFICATION
+===========================================
+
+This document outlines all required and optional assets needed to customize
+the app for a new brand across Healthcare, Tech Startup, and Online Marketing industries.
+
+⚠️ IMPORTANT: Asset requirements vary by industry. See industry-specific sections below.
+
+===========================================
+1. REQUIRED ASSETS (ALL INDUSTRIES)
+===========================================
+
+1.1 LOGO
+---------
+File: Brand logo (primary)
+Location: assets/images/
+Format: PNG (with transparent background preferred)
+Dimensions: Minimum 200x200px, Maximum 800x800px
+Recommended: 400x400px
+Color Mode: RGB
+File Size: < 500KB
+Usage: Navigation bar, footer, splash screen
+Naming: [brand-name]-logo.png
+
+Industry-specific logo styles:
+- Healthcare: Professional, trustworthy (medical symbols, hearts)
+- Tech Startup: Modern, innovative (geometric, abstract)
+- Online Marketing: Bold, creative (dynamic, colorful)
+
+Example: blessed-hope-logo.png
+
+1.2 HERO BACKGROUND IMAGE
+-------------------------
+File: Homepage hero section background
+Location: assets/images/
+Format: JPG or PNG
+Dimensions: Minimum 1920x1080px
+Recommended: 2560x1440px (for retina displays)
+Aspect Ratio: 16:9
+Color Mode: RGB
+File Size: < 2MB (optimize for web)
+Naming: [brand-name]-hero-bg.jpg
+
+Industry-specific imagery:
+- Healthcare: Caregivers with patients, medical facilities, caring moments
+- Tech Startup: Team collaboration, coding, modern office, technology
+- Online Marketing: Creative workspace, analytics dashboards, success imagery
+
+Example: blessed-hope-hero-bg.jpg
+
+1.3 FAVICON
+-----------
+File: Browser tab icon
+Location: public/
+Format: .ico (multi-size)
+Sizes Required: 16x16, 32x32, 64x64px
+Color Mode: RGB
+File Size: < 100KB
+Naming: favicon.ico
+
+Alternative: Provide PNG (32x32) and convert using online tools
+
+===========================================
+2. INDUSTRY-SPECIFIC OPTIONAL ASSETS
+===========================================
+
+2.1 HEALTHCARE INDUSTRY
+-----------------------
+
+Service Icons/Images:
+- Location: assets/images/services/
+- Format: PNG or SVG
+- Dimensions: 400x400px
+- Quantity: 6-8 images
+- Examples: personal-care.png, companion-care.png, meal-prep.png
+
+Certification Badges:
+- Location: assets/images/certifications/
+- Format: PNG (transparent background)
+- Dimensions: 200x200px
+- Examples: medicare.png, medicaid.png, joint-commission.png
+
+Team Photos:
+- Location: assets/images/team/
+- Format: JPG
+- Dimensions: 800x800px (square)
+- Style: Professional, diverse caregivers
+- Examples: caregiver-john.jpg, nurse-sarah.jpg
+
+Patient Interaction Photos:
+- Format: JPG
+- Dimensions: 1200x800px
+- Note: Require signed photo releases (HIPAA)
+- Style: Genuine, caring moments
+
+2.2 TECH STARTUP INDUSTRY
+-------------------------
+
+Team Photos:
+- Location: assets/images/team/
+- Format: JPG
+- Dimensions: 800x800px (square)
+- Style: Casual but professional, diverse team
+- Examples: developer-alex.jpg, designer-maria.jpg
+
+Office/Workspace Photos:
+- Format: JPG
+- Dimensions: 1920x1080px
+- Style: Modern, collaborative spaces
+- Examples: office-main.jpg, workspace-collab.jpg
+
+Technology Stack Logos:
+- Location: assets/images/tech-stack/
+- Format: PNG or SVG (transparent)
+- Dimensions: 200x200px
+- Examples: react-logo.png, nodejs-logo.png, aws-logo.png
+
+Portfolio Screenshots:
+- Location: assets/images/portfolio/
+- Format: PNG or JPG
+- Dimensions: 1920x1080px (desktop), 750x1334px (mobile)
+- Style: Clean, professional product screenshots
+- Examples: project-dashboard.png, app-mobile.png
+
+Client Logos:
+- Location: assets/images/clients/
+- Format: PNG (transparent or white background)
+- Dimensions: 400x200px
+- Style: Grayscale or brand colors
+- Examples: client-acme.png, client-techcorp.png
+
+Code/Technology Imagery:
+- Format: JPG or PNG
+- Dimensions: 1920x1080px
+- Style: Code on screens, servers, technology close-ups
+- Examples: code-screen.jpg, server-room.jpg
+
+2.3 ONLINE MARKETING INDUSTRY
+------------------------------
+
+Team Photos:
+- Location: assets/images/team/
+- Format: JPG
+- Dimensions: 800x800px (square)
+- Style: Creative, energetic, diverse team
+- Examples: strategist-david.jpg, creative-jessica.jpg
+
+Campaign Screenshots:
+- Location: assets/images/campaigns/
+- Format: PNG or JPG
+- Dimensions: 1920x1080px
+- Style: Social media posts, ad examples, email campaigns
+- Examples: facebook-campaign.png, email-template.png
+
+Analytics Dashboards:
+- Location: assets/images/results/
+- Format: PNG
+- Dimensions: 1920x1080px
+- Style: Google Analytics, growth charts, metrics
+- Examples: analytics-dashboard.png, growth-chart.png
+
+Before/After Graphics:
+- Format: PNG or JPG
+- Dimensions: 1200x800px
+- Style: Side-by-side comparisons showing results
+- Examples: seo-before-after.png, traffic-growth.png
+
+Client Logos:
+- Location: assets/images/clients/
+- Format: PNG (transparent)
+- Dimensions: 400x200px
+- Style: Colorful or grayscale
+- Examples: client-brand-a.png, client-brand-b.png
+
+Social Media Content Examples:
+- Format: PNG or JPG
+- Dimensions: 1080x1080px (Instagram), 1200x628px (Facebook)
+- Style: Creative posts, stories, ads
+- Examples: instagram-post-1.png, facebook-ad-1.png
+
+Certification Badges:
+- Location: assets/images/certifications/
+- Format: PNG (transparent)
+- Dimensions: 200x200px
+- Examples: google-partner.png, facebook-blueprint.png, hubspot-certified.png
+
+===========================================
+3. ASSET PREPARATION GUIDELINES
+===========================================
+
+3.1 IMAGE OPTIMIZATION
+----------------------
+- Compress all images before upload
+- Use tools: TinyPNG, ImageOptim, Squoosh
+- Target: 70-80% quality for JPG
+- Remove EXIF data for privacy
+- Use progressive JPG for large images
+
+3.2 COLOR CONSISTENCY
+---------------------
+- Ensure all assets use brand colors
+- Match colors to brand-config.json values
+- Use consistent color temperature
+- Avoid color casts in photos
+
+3.3 ACCESSIBILITY
+-----------------
+- Ensure sufficient contrast in images
+- Avoid text in images when possible
+- Provide descriptive alt text
+- Test images with screen readers
+
+3.4 RESPONSIVE CONSIDERATIONS
+-----------------------------
+- Provide high-resolution versions for retina
+- Test images on mobile devices
+- Ensure important content isn't cropped on mobile
+- Consider portrait vs landscape orientations
+
+===========================================
+4. ASSET CHECKLIST
+===========================================
+
+REQUIRED:
+[ ] Brand logo (PNG, transparent)
+[ ] Hero background image (JPG, 1920x1080+)
+[ ] Favicon (ICO, multi-size)
+
+OPTIONAL:
+[ ] Service icons/images (6-12 images)
+[ ] Team photos (as many as needed)
+[ ] Certification badges (as applicable)
+[ ] Testimonial avatars (if available)
+[ ] Social media OG image
+
+===========================================
+5. FILE NAMING CONVENTIONS
+===========================================
+
+General Rules:
+- Use lowercase letters
+- Use hyphens (-) instead of spaces
+- Use descriptive names
+- Include dimensions in filename if multiple sizes
+- Use consistent prefixes
+
+Examples:
+- blessed-hope-logo.png
+- blessed-hope-logo-small.png
+- hero-background-1920x1080.jpg
+- service-personal-care.png
+- team-john-doe-800x800.jpg
+- cert-medicare-200x200.png
+
+===========================================
+6. ASSET SOURCES & TOOLS
+===========================================
+
+Stock Photo Resources (Free):
+- Unsplash (unsplash.com)
+- Pexels (pexels.com)
+- Pixabay (pixabay.com)
+
+Image Optimization Tools:
+- TinyPNG (tinypng.com)
+- Squoosh (squoosh.app)
+- ImageOptim (imageoptim.com)
+
+Favicon Generators:
+- Favicon.io (favicon.io)
+- RealFaviconGenerator (realfavicongenerator.net)
+
+Image Editing:
+- Photopea (photopea.com) - Free Photoshop alternative
+- GIMP (gimp.org) - Free desktop editor
+- Canva (canva.com) - Easy design tool
+
+===========================================
+7. INDUSTRY-SPECIFIC PHOTOGRAPHY TIPS
+===========================================
+
+For Healthcare Brands:
+- Show diverse patients and caregivers
+- Capture genuine interactions and emotions
+- Use natural lighting when possible
+- Show clean, professional environments
+- Include close-ups and wide shots
+- Avoid staged or overly posed photos
+- Ensure HIPAA compliance (get releases)
+- Show technology and modern equipment
+- Include family members when appropriate
+- Capture moments of care and compassion
+
+For Tech Startups:
+- Show diverse, collaborative teams
+- Capture authentic work moments
+- Include technology and modern workspace
+- Show problem-solving and innovation
+- Use natural and dramatic lighting
+- Include close-ups of code/screens
+- Show both individual focus and team collaboration
+- Capture energy and innovation
+- Include product/software in use
+- Show modern, clean environments
+
+For Online Marketing Agencies:
+- Show creative, energetic teams
+- Capture brainstorming and strategy sessions
+- Include analytics and results on screens
+- Show diverse, dynamic team members
+- Use bright, vibrant lighting
+- Include creative materials and tools
+- Show client meetings and presentations
+- Capture success celebrations
+- Include social media content creation
+- Show modern, creative workspace
+
+===========================================
+8. STOCK PHOTO RESOURCES BY INDUSTRY
+===========================================
+
+HEALTHCARE:
+- Unsplash: Search "healthcare", "caregiver", "elderly care"
+- Pexels: Search "medical", "nursing", "patient care"
+- Pixabay: Search "senior care", "home health"
+
+TECH STARTUP:
+- Unsplash: Search "coding", "developer", "startup"
+- Pexels: Search "technology", "programming", "office"
+- Pixabay: Search "software", "computer", "team"
+
+ONLINE MARKETING:
+- Unsplash: Search "marketing", "social media", "analytics"
+- Pexels: Search "digital marketing", "advertising", "creative"
+- Pixabay: Search "business", "growth", "strategy"
+
+===========================================
+9. ASSET CHECKLIST BY INDUSTRY
+===========================================
+
+HEALTHCARE:
+[ ] Brand logo (PNG, transparent)
+[ ] Hero background (caregivers/patients)
+[ ] Favicon
+[ ] Service icons (6-8)
+[ ] Certification badges (3-5)
+[ ] Team photos (caregivers)
+[ ] Patient interaction photos (with releases)
+
+TECH STARTUP:
+[ ] Brand logo (PNG, transparent)
+[ ] Hero background (team/technology)
+[ ] Favicon
+[ ] Team photos (developers/engineers)
+[ ] Office/workspace photos
+[ ] Technology stack logos (6-10)
+[ ] Portfolio screenshots (3-5 projects)
+[ ] Client logos (5-10)
+
+ONLINE MARKETING:
+[ ] Brand logo (PNG, transparent)
+[ ] Hero background (creative/results)
+[ ] Favicon
+[ ] Team photos (strategists/creatives)
+[ ] Campaign screenshots (3-5)
+[ ] Analytics dashboards (2-3)
+[ ] Before/after graphics (2-3)
+[ ] Client logos (5-10)
+[ ] Certification badges (2-4)
+
+===========================================
+END OF ASSET REQUIREMENTS
+===========================================
